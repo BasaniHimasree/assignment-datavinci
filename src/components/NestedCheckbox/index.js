@@ -38,14 +38,15 @@ class NestedCheckbox extends Component {
         checkedItems.vegetables.length < data.vegetables.length
     }
 
-    // Select All indeterminate
+    // Select All indeterminate → only when full groups selected, but not all groups
     if (this.selectAllCheckbox) {
-      const totalSelected =
-        checkedItems.fruits.length + checkedItems.vegetables.length
-      const totalItems = data.fruits.length + data.vegetables.length
+      const fruitsSelected = checkedItems.fruits.length === data.fruits.length
+      const vegetablesSelected =
+        checkedItems.vegetables.length === data.vegetables.length
 
       this.selectAllCheckbox.indeterminate =
-        totalSelected > 0 && totalSelected < totalItems
+        (fruitsSelected || vegetablesSelected) &&
+        !(fruitsSelected && vegetablesSelected)
     }
   }
 
